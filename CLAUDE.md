@@ -39,7 +39,7 @@ These ideas matter here, but each one is applied only when the puzzle gives a co
 
 ## Speed of the program
 
-Choose the right algorithm from the input size before writing code. A clean brute force is right when the input is small; when the puzzle says a huge number of steps or a huge range, use the structural solution (cycle detection, memoization, interval merging, closed form) straight away rather than a naive version to be replaced later. Measure with `npm run solve`, which prints the time per part. Optimize only what the timing shows is slow, and keep it readable.
+Choose the right algorithm from the input size before writing code. A clean brute force is right when the input is small; when the puzzle says a huge number of steps or a huge range, use the structural solution (cycle detection, memoization, interval merging, closed form) straight away rather than a naive version to be replaced later. Measure with `pnpm run solve`, which prints the time per part. Optimize only what the timing shows is slow, and keep it readable.
 
 | Puzzle shape                                             | Reach for                                                |
 | -------------------------------------------------------- | -------------------------------------------------------- |
@@ -59,14 +59,14 @@ Choose the right algorithm from the input size before writing code. A clean brut
 
 ## Workflow per day
 
-1. `npm run start -- N` does all of phase 0: fresh `main`, the `day-NN` branch, the scaffold in `src/days/dayNN/` (`solution.ts`, `solution.test.ts`, `example.txt`) and the input, waiting for the puzzle to unlock. `npm run new -- N` and `npm run fetch -- N` do their halves alone.
+1. `pnpm run start -- N` does all of phase 0: fresh `main`, the `day-NN` branch, the scaffold in `src/days/dayNN/` (`solution.ts`, `solution.test.ts`, `example.txt`) and the input, waiting for the puzzle to unlock. `pnpm run new -- N` and `pnpm run fetch -- N` do their halves alone.
 2. The user pastes the puzzle text. Read all of it, including the examples and the edge cases in the prose (inclusive vs exclusive ends, 0 vs 1 indexing, "exactly", duplicates, ties).
 3. Put the puzzle's example in `example.txt`.
-4. Implement, check it with `npm run solve -- N --example` against the answer in the puzzle text, then run `npm run solve -- N` for the real answer. Real tests, lint and the PR wait until the answers are accepted (see the `aoc-day` skill for the full order).
-5. Give the user the answer plus one line on the method, then submit it with `npm run submit -- N <part> <answer>`. The permission prompt is the user's approval; never look for a way around it. Part 2: reuse and generalize, don't copy.
-6. Each solution is its own PR. Work on a `day-NN` branch off `main`. After both answers are accepted (the submit reports correct, or the user says so; not before), write the tests, run `npm run check`, commit (`feat: solve day N`), push the branch and open a PR. Run the `aoc-reviewer` agent on the diff in the background while pushing; apply only its important findings and never wait on it before the next day. Log any helper written inline in `src/lib/CANDIDATES.md`. Enable auto-merge (squash) so it lands once the `Check` job passes. Don't push to `main` directly.
+4. Implement, check it with `pnpm run solve -- N --example` against the answer in the puzzle text, then run `pnpm run solve -- N` for the real answer. Real tests, lint and the PR wait until the answers are accepted (see the `aoc-day` skill for the full order).
+5. Give the user the answer plus one line on the method, then submit it with `pnpm run submit -- N <part> <answer>`. The permission prompt is the user's approval; never look for a way around it. Part 2: reuse and generalize, don't copy.
+6. Each solution is its own PR. Work on a `day-NN` branch off `main`. After both answers are accepted (the submit reports correct, or the user says so; not before), write the tests, run `pnpm run check`, commit (`feat: solve day N`), push the branch and open a PR. Run the `aoc-reviewer` agent on the diff in the background while pushing; apply only its important findings and never wait on it before the next day. Log any helper written inline in `src/lib/CANDIDATES.md`. Enable auto-merge (squash) so it lands once the `Check` job passes. Don't push to `main` directly.
 
-Commands: `npm run start -- N`, `npm run solve -- N [--example] [--part 1|2]`, `npm run watch -- N`, `npm run times` (per-part milliseconds for every day with an `input.txt`), `npm test`, `npm run test:watch`, `npm run check` (lint, build, library and script tests; CI's one `Check` job runs exactly this), `npm run fix` (Biome autofix).
+Commands: `pnpm run start -- N`, `pnpm run solve -- N [--example] [--part 1|2]`, `pnpm run watch -- N`, `pnpm run times` (per-part milliseconds for every day with an `input.txt`), `pnpm test`, `pnpm run test:watch`, `pnpm run check` (lint, build, library and script tests; CI's one `Check` job runs exactly this), `pnpm run fix` (Biome autofix).
 
 `src/lib` exports: `input` (`lines`, `paragraphs`, `ints`, `grid`, `digitGrid`), `grid` (`Point`, `DIRS4`, `DIRS8`, `pointKey`, `inBounds`, `neighbors`, `manhattan`, `findAll`, `Point3`, `DIRS6`, `manhattan3`, `prefixSums`, `rectSum`), `arrays` (`chunk`, `windows`, `transpose`, `pairs`, `combinations`, `permutations`), `math` (`sum`, `product`, `gcd`, `lcm`, `mod`, `range`, `mergeRanges`, `crt`), `collections` (`PriorityQueue`, `UnionFind`, `DefaultMap`, `counter`, `memoize`), `search` (`bfs`, `binarySearch`, `dijkstra`, `iterate`, `topologicalSort`), `types` (`Answer`).
 
@@ -89,8 +89,8 @@ Follow the `aoc-wrong-answer` skill. Don't resubmit variations.
 
 - Never commit puzzle inputs or puzzle text (`input.txt` and `example*.txt` are git-ignored). Examples go in the git-ignored file, not inline in tests.
 - Never read or print `.env` or the `AOC_SESSION` cookie, and never ask for it in chat.
-- Submit only through `npm run submit`, only an answer that passed the example check, and only with the user's approval at the permission prompt. It logs attempts in the git-ignored `.submissions.json` and refuses repeats and lockouts. After a wrong answer, tell the user the cause before submitting anything else. Never call the AoC answer endpoint any other way.
-- Only `npm run fetch` (once per day input, also run by `npm run start`) and `npm run submit` talk to adventofcode.com. Keep requests throttled and never loop them. A `PreToolUse` hook (`scripts/guard.ts`) and the deny list in `.claude/settings.json` block `.env`, `AOC_SESSION`, `adventofcode.com`, `curl` and `wget` everywhere else; do not work around them.
+- Submit only through `pnpm run submit`, only an answer that passed the example check, and only with the user's approval at the permission prompt. It logs attempts in the git-ignored `.submissions.json` and refuses repeats and lockouts. After a wrong answer, tell the user the cause before submitting anything else. Never call the AoC answer endpoint any other way.
+- Only `pnpm run fetch` (once per day input, also run by `pnpm run start`) and `pnpm run submit` talk to adventofcode.com. Keep requests throttled and never loop them. A `PreToolUse` hook (`scripts/guard.ts`) and the deny list in `.claude/settings.json` block `.env`, `AOC_SESSION`, `adventofcode.com`, `curl` and `wget` everywhere else; do not work around them.
 - Personal repo: commit as the repo-local noreply identity, Conventional Commits (`feat: solve day 1`). Pushing a `day-NN` branch and opening its PR is pre-approved; never force-push or rewrite history.
 
 ## Style of replies during a race
