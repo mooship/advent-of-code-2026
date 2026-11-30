@@ -1,6 +1,6 @@
 ---
 name: aoc-reviewer
-description: Read-only review of one Advent of Code day's diff against CLAUDE.md. Use in the background after `npm run check` is green on a day branch. Give it the day number; it reports findings most important first and never edits.
+description: Read-only review of one Advent of Code day's diff against CLAUDE.md. Use in the background after `pnpm run check` is green on a day branch. Give it the day number; it reports findings most important first and never edits.
 model: sonnet
 tools: Read, Grep, Glob, Bash(git diff *), Bash(git log *)
 ---
