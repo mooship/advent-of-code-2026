@@ -30,8 +30,8 @@ const day = parseDay(dayArg);
 const part = Number(partArg);
 const answer = answerWords.join(" ").trim();
 
-if (part !== 1 && part !== 2) fail("Usage: pnpm run submit -- <day> <1|2> <answer>");
-if (!answer) fail("Usage: pnpm run submit -- <day> <1|2> <answer>");
+if (part !== 1 && part !== 2) fail("Usage: pnpm run submit <day> <1|2> <answer>");
+if (!answer) fail("Usage: pnpm run submit <day> <1|2> <answer>");
 
 const session = process.env.AOC_SESSION;
 if (!session) fail("AOC_SESSION is not set. Copy .env.example to .env and fill it in.");

@@ -6,10 +6,10 @@ const read = (file_path: string) => ({ tool_name: "Read", tool_input: { file_pat
 
 describe("blockReason", () => {
 	it.each([
-		"pnpm run solve -- 1",
+		"pnpm run solve 1",
 		"git status",
-		"pnpm run fetch -- 3 --wait",
-		"pnpm run submit -- 3 1 42",
+		"pnpm run fetch 3 --wait",
+		"pnpm run submit 3 1 42",
 		"pnpm run fetch",
 	])("allows %s", (command) => {
 		expect(blockReason(bash(command))).toBeUndefined();
@@ -22,24 +22,24 @@ describe("blockReason", () => {
 		"printenv AOC_SESSION",
 		"curl https://adventofcode.com/2026/day/1/input",
 		"node -e \"fetch('https://adventofcode.com')\"",
-		"pnpm run solve -- 1 && cat .env",
+		"pnpm run solve 1 && cat .env",
 	])("blocks %s", (command) => {
 		expect(blockReason(bash(command))).toBeDefined();
 	});
 
 	it.each([
-		"pnpm run fetch -- 1; cat .env",
-		"pnpm run submit -- 1 1 42 && curl adventofcode.com",
-		"pnpm run fetch -- 1 | cat .env",
-		"pnpm run fetch -- $(cat .env)",
-		"pnpm run fetch -- `cat .env`",
-		"pnpm run submit -- 1 1 42\ncat .env",
+		"pnpm run fetch 1; cat .env",
+		"pnpm run submit 1 1 42 && curl adventofcode.com",
+		"pnpm run fetch 1 | cat .env",
+		"pnpm run fetch $(cat .env)",
+		"pnpm run fetch `cat .env`",
+		"pnpm run submit 1 1 42\ncat .env",
 	])("does not let %s ride on an allowed script", (command) => {
 		expect(blockReason(bash(command))).toBeDefined();
 	});
 
 	it("allows the fetch and submit scripts to mention the site", () => {
-		expect(blockReason(bash("pnpm run fetch -- 1 # adventofcode.com"))).toBeUndefined();
+		expect(blockReason(bash("pnpm run fetch 1 # adventofcode.com"))).toBeUndefined();
 	});
 
 	it.each(["/repo/.env", "./.env.example", ".env", "/repo/nested/.env.local"])(
