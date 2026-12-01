@@ -59,14 +59,14 @@ Choose the right algorithm from the input size before writing code. A clean brut
 
 ## Workflow per day
 
-1. `pnpm run start -- N` does all of phase 0: fresh `main`, the `day-NN` branch, the scaffold in `src/days/dayNN/` (`solution.ts`, `solution.test.ts`, `example.txt`) and the input, waiting for the puzzle to unlock. `pnpm run new -- N` and `pnpm run fetch -- N` do their halves alone.
+1. `pnpm run start N` does all of phase 0: fresh `main`, the `day-NN` branch, the scaffold in `src/days/dayNN/` (`solution.ts`, `solution.test.ts`, `example.txt`) and the input, waiting for the puzzle to unlock. `pnpm run new N` and `pnpm run fetch N` do their halves alone.
 2. The user pastes the puzzle text. Read all of it, including the examples and the edge cases in the prose (inclusive vs exclusive ends, 0 vs 1 indexing, "exactly", duplicates, ties).
 3. Put the puzzle's example in `example.txt`.
-4. Implement, check it with `pnpm run solve -- N --example` against the answer in the puzzle text, then run `pnpm run solve -- N` for the real answer. Real tests, lint and the PR wait until the answers are accepted (see the `aoc-day` skill for the full order).
-5. Give the user the answer plus one line on the method, then submit it with `pnpm run submit -- N <part> <answer>`. The permission prompt is the user's approval; never look for a way around it. Part 2: reuse and generalize, don't copy.
+4. Implement, check it with `pnpm run solve N --example` against the answer in the puzzle text, then run `pnpm run solve N` for the real answer. Real tests, lint and the PR wait until the answers are accepted (see the `aoc-day` skill for the full order).
+5. Give the user the answer plus one line on the method, then submit it with `pnpm run submit N <part> <answer>`. The permission prompt is the user's approval; never look for a way around it. Part 2: reuse and generalize, don't copy.
 6. Each solution is its own PR. Work on a `day-NN` branch off `main`. After both answers are accepted (the submit reports correct, or the user says so; not before), write the tests, run `pnpm run check`, commit (`feat: solve day N`), push the branch and open a PR. Run the `aoc-reviewer` agent on the diff in the background while pushing; apply only its important findings and never wait on it before the next day. Log any helper written inline in `src/lib/CANDIDATES.md`. Enable auto-merge (squash) so it lands once the `Check` job passes. Don't push to `main` directly.
 
-Commands: `pnpm run start -- N`, `pnpm run solve -- N [--example] [--part 1|2]`, `pnpm run watch -- N`, `pnpm run times` (per-part milliseconds for every day with an `input.txt`), `pnpm test`, `pnpm run test:watch`, `pnpm run check` (lint, build, library and script tests; CI's one `Check` job runs exactly this), `pnpm run fix` (Biome autofix).
+Commands: `pnpm run start N`, `pnpm run solve N [--example] [--part 1|2]`, `pnpm run watch N`, `pnpm run times` (per-part milliseconds for every day with an `input.txt`), `pnpm test`, `pnpm run test:watch`, `pnpm run check` (lint, build, library and script tests; CI's one `Check` job runs exactly this), `pnpm run fix` (Biome autofix).
 
 `src/lib` exports: `input` (`lines`, `paragraphs`, `ints`, `grid`, `digitGrid`), `grid` (`Point`, `DIRS4`, `DIRS8`, `pointKey`, `inBounds`, `neighbors`, `manhattan`, `findAll`, `Point3`, `DIRS6`, `manhattan3`, `prefixSums`, `rectSum`), `arrays` (`chunk`, `windows`, `transpose`, `pairs`, `combinations`, `permutations`), `math` (`sum`, `product`, `gcd`, `lcm`, `mod`, `range`, `mergeRanges`, `crt`), `collections` (`PriorityQueue`, `UnionFind`, `DefaultMap`, `counter`, `memoize`), `search` (`bfs`, `binarySearch`, `dijkstra`, `iterate`, `topologicalSort`), `types` (`Answer`).
 

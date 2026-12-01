@@ -11,7 +11,7 @@
 			"Bash(git branch --show-current)",
 			"Bash(git branch -vv)",
 			"Bash(pnpm run test)",
-			"Bash(pnpm run test -- *)",
+			"Bash(pnpm run test *)",
 			"Bash(pnpm run test:ci)",
 			"Bash(pnpm run lint)",
 			"Bash(pnpm run fix)",

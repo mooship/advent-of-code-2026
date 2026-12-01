@@ -9,8 +9,8 @@ export interface HookInput {
 /** The secret file, the session variable and the site that only the fetch and submit scripts may touch. */
 const SENSITIVE = /\.env(?![A-Za-z])|AOC_SESSION|adventofcode\.com/i;
 
-/** `pnpm run fetch|submit -- ...` with no shell syntax that could chain another command. */
-const OWNING_SCRIPT = /^pnpm run (?:fetch|submit)(?: -- [^;&|`$()<>\\\n]*)?$/;
+/** `pnpm run fetch|submit ...` with no shell syntax that could chain another command. */
+const OWNING_SCRIPT = /^pnpm run (?:fetch|submit)(?: [^;&|`$()<>\\\n]*)?$/;
 
 /** Why the call must be blocked, or `undefined` when it may go to the normal permission flow. */
 export const blockReason = (input: HookInput): string | undefined => {
