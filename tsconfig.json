@@ -2,9 +2,9 @@
 	"compilerOptions": {
 		"target": "esnext",
 		"lib": ["esnext"],
-		"module": "nodenext",
-		"moduleResolution": "nodenext",
-		"types": ["node"],
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"types": ["bun"],
 		"noEmit": true,
 		"allowImportingTsExtensions": true,
 		"erasableSyntaxOnly": true,

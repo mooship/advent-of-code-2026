@@ -13,7 +13,7 @@ const dir = dayDir(day);
 const inputFile = join(dir, useExample ? "example.txt" : "input.txt");
 
 if (!existsSync(inputFile)) {
-	const hint = useExample ? "" : ` (run: pnpm run fetch ${day})`;
+	const hint = useExample ? "" : ` (run: bun run fetch ${day})`;
 	console.error(`Missing ${inputFile}${hint}`);
 	process.exit(1);
 }

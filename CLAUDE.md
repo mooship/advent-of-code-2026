@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-TypeScript on Node 26, Biome, Vitest, pnpm. Goal: the fastest correct answer for both parts of each day, as clean code. A clear model of the puzzle is also the quickest route to a correct answer.
+TypeScript on Bun (runtime, package manager, test runner), Biome. Goal: the fastest correct answer for both parts of each day, as clean code. A clear model of the puzzle is also the quickest route to a correct answer.
 
 ## Autonomy
 
@@ -31,7 +31,7 @@ Once told to start a day, run it end to end with the `aoc-day` skill: start, rea
 
 ## Choosing the algorithm
 
-Pick from the input size before coding (`wc`, `head`). A clean brute force is right for small input; for a huge step count or range, use the structural solution straight away. `pnpm run solve` prints time per part: optimize only what it shows is slow.
+Pick from the input size before coding (`wc`, `head`). A clean brute force is right for small input; for a huge step count or range, use the structural solution straight away. `bun run solve` prints time per part: optimize only what it shows is slow.
 
 | Puzzle shape                                    | Use                                                      |
 | ----------------------------------------------- | -------------------------------------------------------- |
@@ -63,20 +63,20 @@ A helper joins `src/lib` only once two days have needed it. Write it in the day'
 
 ## Workflow per day (outline; the `aoc-day` skill has the full order)
 
-1. `pnpm run start N`: fresh `main`, `day-NN` branch, scaffold in `src/days/dayNN/`, input fetched (it waits for the unlock). Check that `solution.ts` exists and the branch contains `origin/main`.
-2. `pnpm run puzzle N --wait`: prints the puzzle text and saves it to the day's `puzzle.txt` (run it again once part 1 is accepted to read part 2). If the user pastes the text instead, use that. Read all of it, including edge cases in the prose (inclusive vs exclusive ends, 0 vs 1 indexing, "exactly", duplicates, ties).
+1. `bun run start N`: fresh `main`, `day-NN` branch, scaffold in `src/days/dayNN/`, input fetched (it waits for the unlock). Check that `solution.ts` exists and the branch contains `origin/main`.
+2. `bun run puzzle N --wait`: prints the puzzle text and saves it to the day's `puzzle.txt` (run it again once part 1 is accepted to read part 2). If the user pastes the text instead, use that. Read all of it, including edge cases in the prose (inclusive vs exclusive ends, 0 vs 1 indexing, "exactly", duplicates, ties).
 3. Put each example in `example.txt`; if the parts use different examples, part 2's goes in `example2.txt`.
-4. Implement. `pnpm run solve N --example` must match every answer stated in the puzzle, then `pnpm run solve N` gives the real answer.
-5. `pnpm run submit N <part> <answer>` yourself, no prompt. Tell the user the answer and one line on the method.
-6. Only after both answers are accepted: tests, `pnpm run check`, commit (`feat: solve day N`), push, open the PR, enable auto-merge (squash), run the `aoc-reviewer` agent on the diff in the background, apply only its important findings.
+4. Implement. `bun run solve N --example` must match every answer stated in the puzzle, then `bun run solve N` gives the real answer.
+5. `bun run submit N <part> <answer>` yourself, no prompt. Tell the user the answer and one line on the method.
+6. Only after both answers are accepted: tests, `bun run check`, commit (`feat: solve day N`), push, open the PR, enable auto-merge (squash), run the `aoc-reviewer` agent on the diff in the background, apply only its important findings.
 7. Own the PR to merge. Once `Check` is green and the review is done, if auto-merge has not landed it, squash-merge with the full head sha and `--match-head-commit` (never `--admin`), and read the PR state before reporting it merged. Check the state after every push; fix a dirty branch at once by merging `main` into it. Never push to `main`.
 8. Clean up yourself once the PR state reads MERGED: switch to `main`, pull, `git branch -D` the merged `day-*` and `feat/*` branches (squash merges leave them "unmerged", so plain `-d` fails) and remove any worktrees. Check for uncommitted or unpushed work first; never remove a worktree another agent is using.
 
-Other commands: `pnpm run watch N`, `pnpm run times`, `pnpm test`, `pnpm run test:watch`, `pnpm run check` (lint, build, lib and script tests; CI's single `Check` job runs exactly this), `pnpm run fix` (Biome autofix). A lefthook pre-commit hook runs `biome check --write` then `tsc --noEmit`.
+Other commands: `bun run watch N`, `bun run times`, `bun run test`, `bun run test:watch`, `bun run check` (lint, build, lib and script tests; CI's single `Check` job runs exactly this), `bun run fix` (Biome autofix). A lefthook pre-commit hook runs `biome check --write` then `tsc --noEmit`.
 
-## TypeScript and Node gotchas
+## TypeScript and Bun gotchas
 
-- Node runs `.ts` directly, so only erasable syntax: no `enum`, `namespace` or constructor parameter properties. Use `as const` objects and unions. Imports need the `.ts` extension; use `#lib/...` for helpers.
+- Bun runs `.ts` directly, but `erasableSyntaxOnly` is on: no `enum`, `namespace` or constructor parameter properties. Use `as const` objects and unions. Imports need the `.ts` extension; use `#lib/...` for helpers.
 - Numbers lose precision above 2^53. Use `bigint` for big values and never mix it with `number`.
 - `%` can be negative: use `mod`. `sort()` is lexicographic: always pass a comparator.
 - Objects and arrays as `Map`/`Set` keys compare by reference: use a string or numeric key (`pointKey`, `y * width + x`).
@@ -87,7 +87,7 @@ Other commands: `pnpm run watch N`, `pnpm run times`, `pnpm test`, `pnpm run tes
 
 - `input.txt`, `puzzle.txt` and `example*.txt` stay in each `src/days/dayNN/`, git-ignored. Never commit, copy or back them up elsewhere; examples go in those files, not inline in tests.
 - Never read or print `.env` or `AOC_SESSION`, and never ask for it in chat.
-- Only `pnpm run fetch`, `puzzle` and `submit` talk to adventofcode.com, throttled and never in a loop; all three are pre-approved. Submit only an answer that passed every example, and only through `pnpm run submit`, which logs attempts in `.submissions.json` and refuses repeats and lockouts.
+- Only `bun run fetch`, `puzzle` and `submit` talk to adventofcode.com, throttled and never in a loop; all three are pre-approved. Submit only an answer that passed every example, and only through `bun run submit`, which logs attempts in `.submissions.json` and refuses repeats and lockouts.
 - After a wrong answer, follow `aoc-wrong-answer`: tell the user the verdict and cause, then resubmit a corrected answer once the lockout ends (your judgement). Never resubmit a guess or a variation.
 - A `PreToolUse` hook (`scripts/guard.ts`) and the deny list in `.claude/settings.json` block `.env`, `AOC_SESSION`, `adventofcode.com`, `curl` and `wget` elsewhere. Do not work around them.
 - Commit as the repo-local noreply identity, with Conventional Commits and the `Co-Authored-By` trailer (assistant attribution is allowed in commits). Pushing `day-*` and `feat/*` branches and opening PRs is pre-approved. Never force-push or rewrite history. PR bodies (not commits) carry no "Generated with" or other assistant attribution.

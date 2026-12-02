@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { parseAnswerResponse } from "./answer-response.ts";
 
 const page = (body: string) => `<main><article><p>${body}</p></article></main>`;
