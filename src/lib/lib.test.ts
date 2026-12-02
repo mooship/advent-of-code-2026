@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { chunk, combinations, pairs, permutations, transpose, windows } from "./arrays.ts";
 import { counter, DefaultMap, memoize, PriorityQueue, UnionFind } from "./collections.ts";
 import {

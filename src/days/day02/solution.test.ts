@@ -1,5 +1,5 @@
+import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
 import { part1, part2 } from "./solution.ts";
 
 // example*.txt are git-ignored; paste the puzzle examples into them.

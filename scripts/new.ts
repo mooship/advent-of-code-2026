@@ -21,7 +21,7 @@ export function part2(input: string): Answer {
 `;
 
 const testStub = (label: string) => `import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { part1, part2 } from "./solution.ts";
 
 // example.txt is git-ignored; paste the puzzle example into it.

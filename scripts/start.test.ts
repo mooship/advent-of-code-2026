@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import type { FetchResult } from "./fetch.ts";
 import { type StartDeps, startDay } from "./start.ts";
 
