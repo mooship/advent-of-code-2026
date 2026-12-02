@@ -1,11 +1,8 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { dayDir, loadEnv, parseDay, YEAR } from "./paths.ts";
+import { dayDir, loadEnv, parseDay, unlockTime, YEAR } from "./paths.ts";
 
-/** Puzzles unlock at 00:00 EST (05:00 UTC, 07:00 SAST). */
-const UNLOCK_HOUR_UTC = 5;
-const DECEMBER = 11;
 const WAIT_ATTEMPTS = 5;
 const RETRY_DELAY_MS = 1000;
 const MS_PER_SECOND = 1000;
@@ -53,8 +50,7 @@ export async function fetchInput(
 		return { outcome: "exists", message: `${file} already exists (use --force to overwrite)` };
 	}
 
-	const unlock = Date.UTC(YEAR, DECEMBER, day, UNLOCK_HOUR_UTC, 0, 0);
-	const remaining = unlock - deps.now();
+	const remaining = unlockTime(day) - deps.now();
 	if (remaining > 0) {
 		if (!wait) {
 			return {

@@ -58,13 +58,13 @@ A helper joins `src/lib` only once two days have needed it. Write it in the day'
 The `aoc-day` skill has the full order; this is the outline.
 
 1. `pnpm run start N`: fresh `main`, `day-NN` branch, scaffold in `src/days/dayNN/`, input fetched. Afterwards check that `solution.ts` exists and the branch contains `origin/main`. `pnpm run new N` and `pnpm run fetch N` do the halves alone.
-2. Run `pnpm run puzzle N` to print the puzzle text and save it to the git-ignored `puzzle.txt` in the day's folder (run it again after part 1 is accepted to read part 2). If the user pastes it instead, use that. Read all of it, including edge cases in the prose (inclusive vs exclusive ends, 0 vs 1 indexing, "exactly", duplicates, ties).
+2. Run `pnpm run puzzle N --wait` (it sleeps until unlock) to print the puzzle text and save it to the git-ignored `puzzle.txt` in the day's folder (run it again after part 1 is accepted to read part 2). If the user pastes it instead, use that. Read all of it, including edge cases in the prose (inclusive vs exclusive ends, 0 vs 1 indexing, "exactly", duplicates, ties).
 3. Put the example in `example.txt`.
 4. Implement. Check with `pnpm run solve N --example` against the puzzle text, then `pnpm run solve N` for the real answer.
 5. Once the example matches the puzzle text and the real answer is computed, run `pnpm run submit N <part> <answer>` yourself: it needs no prompt. Tell the user the answer and one line on the method. Part 2: reuse and generalize, never copy.
 6. After both answers are accepted (not before): write the tests, run `pnpm run check`, commit (`feat: solve day N`), push, open the PR, enable auto-merge (squash), and run the `aoc-reviewer` agent on the diff in the background. Apply only its important findings.
 7. Own the PR to merge. Once `Check` is green and the review is done, if auto-merge has not landed it, squash-merge it with the full head sha and `--match-head-commit` (never `--admin`), and read the PR state before reporting it merged. Check the state after every push and fix a dirty branch at once by merging `main` into it (no force-push). Never push to `main` directly.
-8. When the work is merged, clean up: switch to `main`, pull, and delete merged local branches and any worktrees. Check for uncommitted or unpushed work first, and never remove a worktree another agent is using.
+8. When the work is merged, clean up yourself, without asking (squash merges leave the local branch "unmerged", so use `git branch -D`, allowed only for `day-*` and `feat/*`, and only after you have read the PR state as MERGED): switch to `main`, pull, and delete merged local branches and any worktrees. Check for uncommitted or unpushed work first, and never remove a worktree another agent is using.
 
 Other commands: `pnpm run watch N`, `pnpm run times`, `pnpm test`, `pnpm run test:watch`, `pnpm run check` (lint, build, lib and script tests; CI's single `Check` job runs exactly this), `pnpm run fix` (Biome autofix). A lefthook pre-commit hook runs `biome check --write` then `tsc --noEmit`.
 

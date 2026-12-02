@@ -11,6 +11,14 @@ export function parseDay(arg: string | undefined): number {
 	return day;
 }
 
+/** Puzzles unlock at 00:00 EST (05:00 UTC, 07:00 SAST). */
+const UNLOCK_HOUR_UTC = 5;
+const DECEMBER = 11;
+
+/** The moment a day's puzzle unlocks, in milliseconds since the epoch. */
+export const unlockTime = (day: number): number =>
+	Date.UTC(YEAR, DECEMBER, day, UNLOCK_HOUR_UTC, 0, 0);
+
 export const dayDir = (day: number): string =>
 	join(import.meta.dirname, "..", "src", "days", `day${String(day).padStart(2, "0")}`);
 
