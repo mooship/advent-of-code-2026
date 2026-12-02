@@ -58,10 +58,10 @@ A helper joins `src/lib` only once two days have needed it. Write it in the day'
 The `aoc-day` skill has the full order; this is the outline.
 
 1. `pnpm run start N`: fresh `main`, `day-NN` branch, scaffold in `src/days/dayNN/`, input fetched. Afterwards check that `solution.ts` exists and the branch contains `origin/main`. `pnpm run new N` and `pnpm run fetch N` do the halves alone.
-2. The user pastes the puzzle text. Read all of it, including edge cases in the prose (inclusive vs exclusive ends, 0 vs 1 indexing, "exactly", duplicates, ties).
+2. Run `pnpm run puzzle N` to print the puzzle text and save it to the git-ignored `puzzle.txt` in the day's folder (run it again after part 1 is accepted to read part 2). If the user pastes it instead, use that. Read all of it, including edge cases in the prose (inclusive vs exclusive ends, 0 vs 1 indexing, "exactly", duplicates, ties).
 3. Put the example in `example.txt`.
 4. Implement. Check with `pnpm run solve N --example` against the puzzle text, then `pnpm run solve N` for the real answer.
-5. Give the user the answer and one line on the method, then `pnpm run submit N <part> <answer>`. The permission prompt is the user's approval. Part 2: reuse and generalize, never copy.
+5. Once the example matches the puzzle text and the real answer is computed, run `pnpm run submit N <part> <answer>` yourself: it needs no prompt. Tell the user the answer and one line on the method. Part 2: reuse and generalize, never copy.
 6. After both answers are accepted (not before): write the tests, run `pnpm run check`, commit (`feat: solve day N`), push, open the PR, enable auto-merge (squash), and run the `aoc-reviewer` agent on the diff in the background. Apply only its important findings.
 7. Own the PR to merge. Once `Check` is green and the review is done, if auto-merge has not landed it, squash-merge it with the full head sha and `--match-head-commit` (never `--admin`), and read the PR state before reporting it merged. Check the state after every push and fix a dirty branch at once by merging `main` into it (no force-push). Never push to `main` directly.
 8. When the work is merged, clean up: switch to `main`, pull, and delete merged local branches and any worktrees. Check for uncommitted or unpushed work first, and never remove a worktree another agent is using.
@@ -79,9 +79,10 @@ Other commands: `pnpm run watch N`, `pnpm run times`, `pnpm test`, `pnpm run tes
 
 ## Boundaries
 
-- Never commit puzzle inputs or text. `input.txt` and `example*.txt` are git-ignored, so examples go there, not inline in tests.
+- Never commit puzzle inputs or text. `input.txt`, `puzzle.txt` and `example*.txt` are git-ignored, so examples go there, not inline in tests.
 - Never read or print `.env` or `AOC_SESSION`, and never ask for it in chat.
-- Only `pnpm run fetch` and `pnpm run submit` talk to adventofcode.com, throttled and never in a loop. Submit only an answer that passed the example check, and only through `pnpm run submit` with the user's approval at the permission prompt. It logs attempts in `.submissions.json` and refuses repeats and lockouts. After a wrong answer, follow the `aoc-wrong-answer` skill: tell the user the cause before submitting anything else, and never resubmit variations.
+- Only `pnpm run fetch`, `pnpm run puzzle` and `pnpm run submit` talk to adventofcode.com, throttled and never in a loop. Submit only an answer that passed the example check, and only through `pnpm run submit`; the user has pre-approved it, so there is no prompt. It logs attempts in `.submissions.json` and refuses repeats and lockouts. After a wrong answer, follow the `aoc-wrong-answer` skill: tell the user the verdict and cause, then resubmit a corrected answer once the lockout ends (your judgement, no approval needed), and never resubmit variations.
+- `input.txt` and `example*.txt` stay on disk in each `src/days/dayNN/`, git-ignored; never copy them elsewhere or back them up.
 - A `PreToolUse` hook (`scripts/guard.ts`) and the deny list in `.claude/settings.json` block `.env`, `AOC_SESSION`, `adventofcode.com`, `curl` and `wget` elsewhere. Do not work around them.
 - Commit as the repo-local noreply identity, with Conventional Commits. Pushing a `day-NN` branch and opening its PR is pre-approved. Never force-push or rewrite history.
 

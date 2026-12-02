@@ -19,6 +19,7 @@
 		"start": "node scripts/start.ts",
 		"times": "node scripts/times.ts",
 		"fetch": "node scripts/fetch.ts",
+		"puzzle": "node scripts/puzzle.ts",
 		"submit": "node scripts/submit.ts",
 		"solve": "node scripts/run.ts",
 		"watch": "node --watch scripts/run.ts",
