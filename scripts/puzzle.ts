@@ -1,4 +1,6 @@
-import { loadEnv, parseDay, YEAR } from "./paths.ts";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { dayDir, loadEnv, parseDay, YEAR } from "./paths.ts";
 
 const DEFAULT_USER_AGENT = "aoc-input-fetcher";
 const ARTICLE = /<article class="day-desc">([\s\S]*?)<\/article>/g;
@@ -48,10 +50,14 @@ export async function fetchPuzzle(
 }
 
 if (import.meta.main) {
-	const result = await fetchPuzzle(parseDay(process.argv[2]));
+	const day = parseDay(process.argv[2]);
+	const result = await fetchPuzzle(day);
 	if (!result.ok) {
 		console.error(result.message);
 		process.exit(1);
 	}
+	const dir = dayDir(day);
+	mkdirSync(dir, { recursive: true });
+	writeFileSync(join(dir, "puzzle.txt"), result.text);
 	console.log(result.text);
 }

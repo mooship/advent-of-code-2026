@@ -13,4 +13,4 @@ A rejected answer locks submissions for a growing time. Find the cause before an
 4. **Write a slow, obviously correct brute force** (the oracle) in the day's folder as `oracle.ts`. It must not share logic with the solution. Do not commit it (`git status` before any commit; delete it when done).
 5. **Differential-test** the solution against the oracle on many small generated inputs in the puzzle's input format. Fix the first mismatch's cause, not its symptom. Also check the gotchas in `CLAUDE.md` (negative `%`, default `sort`, reference-keyed `Map`/`Set`, `bigint` mixing, recursion depth, precision above 2^53, `ints()` and `-`).
 6. **Say what was wrong** in one or two lines.
-7. **Ask the user for approval** before the next `pnpm run submit`, and wait for the lockout to end.
+7. **Notify the user** of the verdict and the cause, then use your judgement: once the cause is found and fixed, wait out the lockout and resubmit the corrected answer with `pnpm run submit`. No approval is needed, but never resubmit a guess or a variation.
