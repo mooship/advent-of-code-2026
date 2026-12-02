@@ -90,7 +90,7 @@ Other commands: `pnpm run watch N`, `pnpm run times`, `pnpm test`, `pnpm run tes
 - Only `pnpm run fetch`, `puzzle` and `submit` talk to adventofcode.com, throttled and never in a loop; all three are pre-approved. Submit only an answer that passed every example, and only through `pnpm run submit`, which logs attempts in `.submissions.json` and refuses repeats and lockouts.
 - After a wrong answer, follow `aoc-wrong-answer`: tell the user the verdict and cause, then resubmit a corrected answer once the lockout ends (your judgement). Never resubmit a guess or a variation.
 - A `PreToolUse` hook (`scripts/guard.ts`) and the deny list in `.claude/settings.json` block `.env`, `AOC_SESSION`, `adventofcode.com`, `curl` and `wget` elsewhere. Do not work around them.
-- Commit as the repo-local noreply identity, with Conventional Commits. Pushing `day-*` and `feat/*` branches and opening PRs is pre-approved. Never force-push or rewrite history. PR bodies carry no "Generated with" or other assistant attribution.
+- Commit as the repo-local noreply identity, with Conventional Commits and the `Co-Authored-By` trailer (assistant attribution is allowed in commits). Pushing `day-*` and `feat/*` branches and opening PRs is pre-approved. Never force-push or rewrite history. PR bodies (not commits) carry no "Generated with" or other assistant attribution.
 
 ## Replies during a race
 
