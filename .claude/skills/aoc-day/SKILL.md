@@ -15,17 +15,17 @@ The day number is the skill argument, or ask once if it is missing.
 
 ## Phase 1: part 1, race mode
 
-1. Read the entire puzzle text the user pasted, including every example and the edge cases hidden in the prose. Check the input's size and shape (`wc`, `head`) and pick the algorithm from that before writing code.
+1. Get the puzzle text with `pnpm run puzzle N` (or use what the user pasted) and read all of it, including every example and the edge cases hidden in the prose. Check the input's size and shape (`wc`, `head`) and pick the algorithm from that before writing code.
 2. Put the puzzle's example in `example.txt` exactly as given.
 3. Implement in `solution.ts`: `parse`, the solving logic, `part1` composing them. Clean and simple, nothing speculative.
 4. `pnpm run solve N --example` and compare with the answer stated in the puzzle. If it differs, fix it before touching the real input.
-5. `pnpm run solve N --part 1`, tell the user `Part 1: <answer>` with a one-line method, and submit it with `pnpm run submit N 1 <answer>`. The user approves the submit at the permission prompt. Report the verdict, then wait for the user.
+5. `pnpm run solve N --part 1`, submit it with `pnpm run submit N 1 <answer>` (pre-approved, no prompt), then tell the user `Part 1: <answer>`, a one-line method and the verdict. On Correct, go straight to part 2.
 
 Do not write tests, run lint or `check`, commit, or open anything during this phase.
 
 ## Phase 2: part 2, race mode
 
-Same loop when the user pastes part 2. Reuse part 1 and add a seam for the changed rule only now (see Design judgement in `CLAUDE.md`). Re-run the example for part 1 as a regression check, then give `Part 2: <answer>` and the one-line method, and submit it with `pnpm run submit N 2 <answer>`.
+Same loop once part 1 is accepted: run `pnpm run puzzle N` again to read part 2 (or use what the user pastes). Reuse part 1 and add a seam for the changed rule only now (see Design judgement in `CLAUDE.md`). Re-run the example for part 1 as a regression check, submit with `pnpm run submit N 2 <answer>`, then give `Part 2: <answer>` and the one-line method.
 
 ### If an answer is rejected
 
@@ -48,4 +48,4 @@ When the user asks for a review of a day or PR, run the `aoc-reviewer` agent on 
 
 ## Never
 
-Read or print `.env`, submit answers by any route other than `pnpm run submit` (with the user's approval at the prompt), fetch inputs unless asked, commit puzzle inputs or text, push to `main`, or force-push.
+Read or print `.env`, submit answers by any route other than `pnpm run submit`, reach adventofcode.com by any route other than `pnpm run fetch`, `puzzle` and `submit`, commit puzzle inputs or text, push to `main`, or force-push.

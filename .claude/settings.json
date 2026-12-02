@@ -3,6 +3,9 @@
 		"allow": [
 			"Bash(pnpm run new *)",
 			"Bash(pnpm run start *)",
+			"Bash(pnpm run fetch *)",
+			"Bash(pnpm run puzzle *)",
+			"Bash(pnpm run submit *)",
 			"Bash(pnpm run solve *)",
 			"Bash(pnpm run times)",
 			"Bash(pnpm run watch *)",
@@ -29,7 +32,6 @@
 			"Bash(gh pr view *)",
 			"Bash(gh pr merge --auto --squash)"
 		],
-		"ask": ["Bash(pnpm run submit *)"],
 		"deny": [
 			"Read(./.env*)",
 			"Read(./**/.env*)",
