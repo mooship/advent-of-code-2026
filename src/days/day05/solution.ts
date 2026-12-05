@@ -2,6 +2,7 @@ import { sum } from "#lib/math.ts";
 import type { Answer } from "#lib/types.ts";
 
 const SCREEN_MAX = 9999;
+const PART1_PRESSES = 3;
 
 type Button = (value: number) => number;
 
@@ -15,7 +16,7 @@ function parseButton(label: string): Button {
 	}
 	if (body.startsWith("*")) return (value) => value * Number(body.slice(1));
 	if (body.startsWith("/")) return (value) => Math.floor(value / Number(body.slice(1)));
-	return (value) => (value === 0 ? Number(body) : Number(`${value}${body}`));
+	return (value) => Number(`${value}${body}`);
 }
 
 function parse(input: string): Button[] {
@@ -43,7 +44,7 @@ function reachable(buttons: Button[], maxPresses: number, maxValue: number): Set
 }
 
 export function part1(input: string): Answer {
-	return sum([...reachable(parse(input), 3, Number.POSITIVE_INFINITY)]);
+	return sum([...reachable(parse(input), PART1_PRESSES, Number.POSITIVE_INFINITY)]);
 }
 
 export function part2(input: string): Answer {
