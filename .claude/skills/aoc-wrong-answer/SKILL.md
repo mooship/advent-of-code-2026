@@ -11,6 +11,6 @@ A rejected answer locks submissions for a growing time. Find the cause before an
 2. **Re-read the statement** for a missed rule: inclusive versus exclusive ends, 0 versus 1 indexing, "exactly", duplicates, ties, units, what part 2 changed about part 1.
 3. **Check both examples** pass for both parts: `bun run solve N --example`.
 4. **Write a slow, obviously correct brute force** (the oracle) in the day's folder as `oracle.ts`. It must not share logic with the solution. Do not commit it (`git status` before any commit; delete it when done).
-5. **Differential-test** the solution against the oracle on many small generated inputs in the puzzle's input format. Fix the first mismatch's cause, not its symptom. Also check the gotchas in `CLAUDE.md` (negative `%`, default `sort`, reference-keyed `Map`/`Set`, `bigint` mixing, recursion depth, precision above 2^53, `ints()` and `-`).
+5. **Differential-test** the solution against the oracle on many small generated inputs in the puzzle's input format. Fix the first mismatch's cause, not its symptom. Also check the gotchas in `AGENTS.md` (negative `%`, default `sort`, reference-keyed `Map`/`Set`, `bigint` mixing, recursion depth, precision above 2^53, `ints()` and `-`).
 6. **Say what was wrong** in one or two lines.
 7. **Notify the user** of the verdict and the cause, then use your judgement: once the cause is found and fixed, wait out the lockout and resubmit the corrected answer with `bun run submit`. No approval is needed, but never resubmit a guess or a variation.

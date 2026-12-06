@@ -5,7 +5,7 @@ description: Solve an Advent of Code 2026 day in this repo, then test, review an
 
 # AoC day
 
-The order is the point: **first get the right answer in front of the user, and only then tests, review and PR.** An accepted answer earns the points; a merged PR earns none. Nothing in phase 3 may delay phases 1 and 2. `CLAUDE.md` holds the code standards, and they apply from the first line you write.
+The order is the point: **first get the right answer in front of the user, and only then tests, review and PR.** An accepted answer earns the points; a merged PR earns none. Nothing in phase 3 may delay phases 1 and 2. `AGENTS.md` holds the code standards, and they apply from the first line you write.
 
 The day number is the skill argument, or ask once if it is missing.
 
@@ -25,7 +25,7 @@ Do not write tests, run lint or `check`, commit, or open anything during this ph
 
 ## Phase 2: part 2, race mode
 
-Same loop once part 1 is accepted: run `bun run puzzle N` again to read part 2 (or use what the user pastes). Reuse part 1 and add a seam for the changed rule only now (see Principles in `CLAUDE.md`). Re-run the example for part 1 as a regression check, submit with `bun run submit N 2 <answer>`, then give `Part 2: <answer>` and the one-line method.
+Same loop once part 1 is accepted: run `bun run puzzle N` again to read part 2 (or use what the user pastes). Reuse part 1 and add a seam for the changed rule only now (see Principles in `AGENTS.md`). Re-run the example for part 1 as a regression check, submit with `bun run submit N 2 <answer>`, then give `Part 2: <answer>` and the one-line method.
 
 ### If an answer is rejected
 
@@ -40,7 +40,7 @@ Do these in order. The accepted answers must stay unchanged throughout.
 3. `bun run fix`, then `bun run check`. It must be green.
 4. **Commit** `feat: solve day N` with only `solution.ts` and `solution.test.ts` (plus `src/lib` or `CANDIDATES.md` if touched). Check `git status` first: no `input.txt`, `puzzle.txt`, `example*.txt` or `.env` may be staged.
 5. **PR and review in parallel.** Start the `aoc-reviewer` agent on `git diff main...HEAD` **in the background**, then without waiting `git push -u origin day-NN`, `gh pr create` titled `feat: solve day N` (a two-to-three line body on the approach and both timings, with no "Generated with" or other assistant attribution), and `gh pr merge --auto --squash`. It lands once the `Check` job passes.
-6. Own the PR to merge and clean up as `CLAUDE.md` steps 7 and 8 say, then reply with the PR URL. When the reviewer reports, apply only the important findings (anything marked `CHANGES ANSWER?` needs particular care), re-run both real answers (`bun run solve N`) and confirm they are identical to the accepted ones, run `bun run fix` and `bun run check`, then push to the same branch. If CI goes red, fix it on the branch.
+6. Own the PR to merge and clean up as `AGENTS.md` steps 7 and 8 say, then reply with the PR URL. When the reviewer reports, apply only the important findings (anything marked `CHANGES ANSWER?` needs particular care), re-run both real answers (`bun run solve N`) and confirm they are identical to the accepted ones, run `bun run fix` and `bun run check`, then push to the same branch. If CI goes red, fix it on the branch.
 
 ## Reviewing a day on request
 
