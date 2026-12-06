@@ -10,3 +10,7 @@ puzzle.txt
 
 .claude/settings.local.json
 .claude/worktrees/
+
+# Claude Code local files
+CLAUDE.local.md
+AGENTS.local.md
