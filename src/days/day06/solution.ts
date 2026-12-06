@@ -70,7 +70,8 @@ function unfold(wiring: Wiring): Map<number, Point> {
 	const fromAdjacent = distancesFrom(wiring, adjacentCorner);
 	const positions = new Map<number, Point>();
 	for (const [light, distance] of fromOrigin) {
-		const other = fromAdjacent.get(light) ?? 0;
+		const other = fromAdjacent.get(light);
+		if (other === undefined) throw new Error(`light ${light} is not connected`);
 		positions.set(light, {
 			x: (distance - other + side) / 2,
 			y: (distance + other - side) / 2,
@@ -95,9 +96,14 @@ const ORIENTATIONS: ((point: Point) => Point)[] = [
 /** Coordinates of `target` once the grid is flipped, rotated and shifted so every anchor lands on its place. */
 function locate(wiring: Wiring, anchors: Anchor[], target: number): Point {
 	const positions = unfold(wiring);
+	const positionOf = (light: number): Point => {
+		const position = positions.get(light);
+		if (position === undefined) throw new Error(`light ${light} is not in the grid`);
+		return position;
+	};
 	const [first, ...rest] = anchors;
 	for (const orient of ORIENTATIONS) {
-		const place = (light: number): Point => orient(positions.get(light) as Point);
+		const place = (light: number): Point => orient(positionOf(light));
 		const shift = {
 			x: first.at.x - place(first.light).x,
 			y: first.at.y - place(first.light).y,
