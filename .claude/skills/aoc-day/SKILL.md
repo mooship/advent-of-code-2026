@@ -11,7 +11,7 @@ The day number is the skill argument, or ask once if it is missing.
 
 ## Phase 0: prep (before the puzzle unlocks if possible)
 
-- `bun run start N` does it all: `main` up to date, the `day-NN` branch (switched to if it exists), the scaffold if missing, and the input fetched the moment the puzzle unlocks (it waits). Never touch `.env`. If it fails, report the message; if `input.txt` is still missing when you need it, say so and wait.
+- `bun run start N` does it all: `main` up to date, the `day-NN` branch (switched to if it exists), the scaffold if missing, and the input fetched the moment the puzzle unlocks (it waits). Never touch `.env`. If it fails, report the message; if `input.txt` is still missing when you need it, say so and wait. When `start` runs in the background waiting for the unlock, its exit wakes you: do not also schedule polling wake-ups for it, and stop any that are pending once it returns.
 
 ## Phase 1: part 1, race mode
 
@@ -39,8 +39,8 @@ Do these in order. The accepted answers must stay unchanged throughout.
 2. **Wrap-up log.** If a helper was written inline that another day might need, append a line to `src/lib/CANDIDATES.md`. If one already listed is needed again, move it into `src/lib` with a test and delete its line.
 3. `bun run fix`, then `bun run check`. It must be green.
 4. **Commit** `feat: solve day N` with only `solution.ts` and `solution.test.ts` (plus `src/lib` or `CANDIDATES.md` if touched). Check `git status` first: no `input.txt`, `puzzle.txt`, `example*.txt` or `.env` may be staged.
-5. **PR and review in parallel.** Start the `aoc-reviewer` agent on `git diff main...HEAD` **in the background**, then without waiting `git push -u origin day-NN`, `gh pr create` titled `feat: solve day N` (a two-to-three line body on the approach and both timings, with no "Generated with" or other assistant attribution), and `gh pr merge --auto --squash`. It lands once the `Check` job passes.
-6. Own the PR to merge and clean up as `AGENTS.md` steps 7 and 8 say, then reply with the PR URL. When the reviewer reports, apply only the important findings (anything marked `CHANGES ANSWER?` needs particular care), re-run both real answers (`bun run solve N`) and confirm they are identical to the accepted ones, run `bun run fix` and `bun run check`, then push to the same branch. If CI goes red, fix it on the branch.
+5. **PR and review in parallel.** Start the `aoc-reviewer` agent on `git diff main...HEAD` **in the background**, then without waiting `git push -u origin day-NN` and `gh pr create` titled `feat: solve day N` (a two-to-three line body on the approach and both timings, with no "Generated with" or other assistant attribution). Do not enable auto-merge yet: it would land the PR on a green `Check` before the reviewer reports. Run `gh pr merge --auto --squash` once the reviewer has reported and its important findings are applied.
+6. Own the PR to merge and clean up as `AGENTS.md` steps 7 and 8 say, then reply with the PR URL. When the reviewer reports (before enabling auto-merge), apply only the important findings (anything marked `CHANGES ANSWER?` needs particular care), re-run both real answers (`bun run solve N`) and confirm they are identical to the accepted ones, run `bun run fix` and `bun run check`, then push to the same branch. If CI goes red, fix it on the branch.
 
 ## Reviewing a day on request
 

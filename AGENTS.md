@@ -72,7 +72,7 @@ A helper joins `src/lib` only once two days have needed it. Write it in the day'
 3. Put each example in `example.txt`; if the parts use different examples, part 2's goes in `example2.txt`.
 4. Implement. `bun run solve N --example` must match every answer stated in the puzzle, then `bun run solve N` gives the real answer.
 5. `bun run submit N <part> <answer>` yourself, no prompt. Tell the user the answer and one line on the method.
-6. Only after both answers are accepted: tests, `bun run check`, commit (`feat: solve day N`), push, open the PR, enable auto-merge (squash), run the `aoc-reviewer` agent on the diff in the background, apply only its important findings.
+6. Only after both answers are accepted: tests, `bun run check`, commit (`feat: solve day N`), push, open the PR, run the `aoc-reviewer` agent on the diff in the background, apply only its important findings, then enable auto-merge (squash).
 7. Own the PR to merge. Once `Check` is green and the review is done, if auto-merge has not landed it, squash-merge with the full head sha and `--match-head-commit` (never `--admin`), and read the PR state before reporting it merged. Check the state after every push; fix a dirty branch at once by merging `main` into it. Never push to `main`.
 8. Clean up yourself once the PR state reads MERGED: switch to `main`, pull, `git branch -D` the merged `day-*` and `feat/*` branches (squash merges leave them "unmerged", so plain `-d` fails) and remove any worktrees. Check for uncommitted or unpushed work first; never remove a worktree another agent is using.
 
@@ -85,6 +85,7 @@ Other commands: `bun run watch N`, `bun run times`, `bun run test`, `bun run tes
 - `%` can be negative: use `mod`. `sort()` is lexicographic: always pass a comparator.
 - Objects and arrays as `Map`/`Set` keys compare by reference: use a string or numeric key (`pointKey`, `y * width + x`).
 - Recursion is limited to about 10,000 frames: use an explicit stack or queue for deep traversals.
+- Input lines can repeat a name or key (a location with two instructions): parse to an array, not a `Map` keyed by that name, unless the puzzle says it is unique.
 - `ints()` reads `-` as a minus sign, so split ranges like `3-5` on the dash first. `lines` handles a trailing newline and CRLF.
 
 ## Boundaries
