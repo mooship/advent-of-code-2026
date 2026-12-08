@@ -25,10 +25,9 @@ const lengthAfter = (seedLength: number, step: number) => seedLength + (step * (
 // Each appended letter is a copy of an earlier one at a much smaller index (about the
 // square root), so a lookup recurses only a few levels instead of building the string.
 function letterAt(seed: string, index: number): string {
-	if (index < seed.length) return seed[index] as string;
+	if (index < seed.length) return seed.charAt(index);
 	let step = Math.max(1, Math.floor(Math.sqrt(2 * (index - seed.length))) - 1);
 	while (lengthAfter(seed.length, step) <= index) step++;
-	while (step > 1 && lengthAfter(seed.length, step - 1) > index) step--;
 	const offset = index - lengthAfter(seed.length, step - 1);
 	return letterAt(seed, 2 * step - 2 - offset);
 }
