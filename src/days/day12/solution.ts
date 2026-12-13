@@ -176,8 +176,12 @@ function blockLinks(
 
 const groupByStart = (links: Link[]): Map<string, Link[]> => {
 	const grouped = new Map<string, Link[]>();
-	for (const link of links)
-		grouped.set(doorKey(link.from), [...(grouped.get(doorKey(link.from)) ?? []), link]);
+	for (const link of links) {
+		const key = doorKey(link.from);
+		const group = grouped.get(key) ?? [];
+		group.push(link);
+		grouped.set(key, group);
+	}
 	return grouped;
 };
 
