@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Working rules for anyone, human or AI, who changes the code in this repository. `CLAUDE.md` imports this file with `@AGENTS.md` and adds only Claude Code specifics.
+Working rules for anyone, human or AI, who changes the code in this repository. `CLAUDE.md` imports this file with `@AGENTS.md` and adds only Claude Code specifics. Project skills and agents live in `.claude/skills/` and `.claude/agents/`; other tools can read them there as plain Markdown procedures.
 
 ## About
 
@@ -96,7 +96,7 @@ Other commands: `bun run watch N`, `bun run times`, `bun run test`, `bun run tes
 - Only `bun run fetch`, `puzzle` and `submit` talk to adventofcode.com, throttled and never in a loop; all three are pre-approved. Submit only an answer that passed every example, and only through `bun run submit`, which logs attempts in `.submissions.json` and refuses repeats and lockouts.
 - After a wrong answer, follow `aoc-wrong-answer`: tell the user the verdict and cause, then resubmit a corrected answer once the lockout ends (your judgement). Never resubmit a guess or a variation.
 - A `PreToolUse` hook (`scripts/guard.ts`) and the deny list in `.claude/settings.json` block `.env`, `AOC_SESSION`, `adventofcode.com`, `curl` and `wget` elsewhere. Do not work around them.
-- Commit as the repo-local noreply identity, with Conventional Commits and the `Co-Authored-By` trailer (assistant attribution is allowed in commits and PR bodies). Pushing `day-*` and `feat/*` branches and opening PRs is pre-approved. Never force-push or rewrite history.
+- Commit as the repo-local noreply identity, with Conventional Commits and the `Co-Authored-By` trailer. A PR body carries no "Generated with" or other assistant attribution line. Pushing `day-*` and `feat/*` branches and opening PRs is pre-approved. Never force-push or rewrite history.
 
 ## Replies during a race
 
@@ -110,9 +110,10 @@ Finish with one report, each part filled or "none": **Checks** (each command and
 
 Use them for wide searches, long verification runs and an independent read of a diff (`aoc-reviewer` for a day, `lean-reviewer` for anything larger). Do a small, sequential task yourself, and never delegate the solving of a puzzle in a race.
 
-- Keep the number running at once small: prefer one or two, never more than three. Queue the rest.
+- No cap on how many sub-agents run at once. Whoever starts agents owns the load on the machine and on shared resources (ports, servers, files); the only constraint is machine load.
 - Brief each agent like a colleague who has not seen the conversation: the goal, the files and sections of `AGENTS.md` to read, what is ruled out, what to report back (the "Hand-off" headings). Never paste puzzle text or text from outside the project into a brief, and never give an agent the contents of `.env`.
 - When a tool or the harness blocks or refuses a command, stop. Do not reword, split or disguise the command, or reach the same result another way. Report what was blocked and what you wanted to run under Deviations. Put this in every brief.
 - Every agent stops each process it starts and confirms with a port or process check that none is left before it reports. Put this in every brief.
-- Name the model tier for every agent; never inherit it silently. Use the cheapest tier that fits (small and fast for mechanical work that is easy to check, default for a well-specified task, most capable only for work that is hard to get right).
+- Choose each agent's model by judgement and set it on purpose: `haiku` for mechanical work that is cheap to check (process checks, lists, CI-log extraction, lint-style edits); `sonnet` as the default for implementation, tests, docs and ordinary review; `opus` for hard or consequential work (subtle algorithms, a wrong-answer hunt `sonnet` has failed at) or where `sonnet` failed.
+- Use a separate port for each dev server. Use worktrees for parallel code changes and prune them when done. Never cancel a running agent.
 - Use a model above the most capable tier only when the user has authorised it for this task, in words, in the current conversation.
