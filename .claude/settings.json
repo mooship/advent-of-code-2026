@@ -46,7 +46,14 @@
 			"Bash(git push -f*)",
 			"Bash(git push origin main*)",
 			"Bash(git commit *--no-verify*)",
-			"Bash(rm -rf *)"
+			"Bash(rm -rf *)",
+			"Read(.env)",
+			"Read(.env.*)",
+			"Bash(git reset --hard*)",
+			"Bash(git checkout -- *)",
+			"Bash(git stash drop *)",
+			"Bash(git clean *)",
+			"Bash(git restore *)"
 		]
 	},
 	"hooks": {
@@ -57,6 +64,17 @@
 					{
 						"type": "command",
 						"command": "bun \"$CLAUDE_PROJECT_DIR/scripts/guard.ts\""
+					}
+				]
+			}
+		],
+		"Stop": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\"",
+						"timeout": 300
 					}
 				]
 			}
