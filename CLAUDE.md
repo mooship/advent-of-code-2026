@@ -2,7 +2,7 @@
 
 ## Project skills and agents
 
-The skills in `.claude/skills/` (`aoc-day`, `aoc-wrong-answer`, `delete-first`) are the procedures behind `AGENTS.md`; load the one that matches the task before you start. The agents `aoc-reviewer` (one day's diff) and `lean-reviewer` (wraps `delete-first`) in `.claude/agents/` run `sonnet`; both are read-only (they report, you apply). Where a skill and `AGENTS.md` disagree, `AGENTS.md` wins.
+The skills in `.claude/skills/` (`aoc-day`, `aoc-wrong-answer`, `delete-first`, `verify`) are the procedures behind `AGENTS.md`; load the one that matches the task before you start. The agents `aoc-reviewer` (one day's diff) and `lean-reviewer` (wraps `delete-first`) in `.claude/agents/` run `sonnet`; both are read-only (they report, you apply). Where a skill and `AGENTS.md` disagree, `AGENTS.md` wins.
 
 ## Models
 
