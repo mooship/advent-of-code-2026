@@ -1,0 +1,3 @@
+[install]
+# Seconds: 1 day. A range never resolves to a version published more recently.
+minimumReleaseAge = 86400
