@@ -34,9 +34,9 @@
 		"check": "bun run lint && bun run build && bun run test:ci"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.8",
-		"@types/bun": "^1.4.5",
-		"lefthook": "^2.2.2",
-		"typescript": "^7.0.2"
+		"@biomejs/biome": "^2.6.11",
+		"@types/bun": "^1.5.0",
+		"lefthook": "^2.3.3",
+		"typescript": "^7.1.2"
 	}
 }
